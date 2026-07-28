@@ -21,6 +21,25 @@ spec:
           ai.sap.com/resourcePlan: starter
       container:
         image: curlimages/curl:latest
+        env:
+          - name: AWS_ACCESS_KEY_ID
+            valueFrom:
+              secretKeyRef:
+                name: default-object-store-secret
+                key: AWS_ACCESS_KEY_ID
+                optional: true
+          - name: AWS_SECRET_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                name: default-object-store-secret
+                key: AWS_SECRET_ACCESS_KEY
+                optional: true
+          - name: AWS_SESSION_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: default-object-store-secret
+                key: AWS_SESSION_TOKEN
+                optional: true
         command: ["sh", "-c"]
         args:
           - |
